@@ -98,7 +98,7 @@ function parseMatter(file, options) {
   // get the raw front-matter block
   file.matter = str.slice(0, closeIndex);
 
-  const block = file.matter.replace(/^\s*#[^\n]+/gm, '').trim();
+  const block = file.matter.replace(/^[^\S\r\n\u2028\u2029]*#[^\n]+/gm, '').trim();
   if (block === '') {
     file.isEmpty = true;
     file.empty = file.content;

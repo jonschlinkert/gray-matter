@@ -32,4 +32,16 @@ describe('gray-matter', function() {
     const fixture = '---\n # this is a comment\n# another one\n---';
     assert.deepEqual(matter(fixture).empty, fixture);
   });
+
+  it('should work when comments are separated by blank lines', function() {
+    const fixture = '---\n\n \t# this is a comment\r\n\r\n\n  # another one\n\n---';
+    assert.deepEqual(matter(fixture).empty, fixture);
+  });
+
+  it('should strip comments in linear time', function() {
+    const fixture = '---' + '\n'.repeat(200000);
+    const start = Date.now();
+    assert.equal(matter(fixture).isEmpty, true);
+    assert(Date.now() - start < 1000);
+  });
 });
