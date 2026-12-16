@@ -74,7 +74,7 @@ function parseMatter(file, options) {
   // if the next character after the opening delimiter is
   // a character from the delimiter, then it's not a front-
   // matter delimiter
-  if (str.charAt(openLen) === open.slice(-1)) {
+  if (isExtendedDelimiter(str, open)) {
     return file;
   }
 
@@ -191,8 +191,13 @@ matter.read = function(filepath, options) {
  */
 
 matter.test = function(str, options) {
-  return utils.startsWith(str, defaults(options).delimiters[0]);
+  const open = defaults(options).delimiters[0];
+  return utils.startsWith(str, open) && !isExtendedDelimiter(str, open);
 };
+
+function isExtendedDelimiter(str, open) {
+  return str.charAt(open.length) === open.slice(-1);
+}
 
 /**
  * Detect the language to use, if one is defined after the
