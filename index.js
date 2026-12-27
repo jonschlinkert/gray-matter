@@ -206,11 +206,12 @@ matter.language = function(str, options) {
   const opts = defaults(options);
   const open = opts.delimiters[0];
 
-  if (matter.test(str)) {
+  if (utils.startsWith(str, open)) {
     str = str.slice(open.length);
   }
 
-  const language = str.slice(0, str.search(/\r?\n/));
+  const end = str.search(/\r?\n/);
+  const language = end === -1 ? str : str.slice(0, end);
   return {
     raw: language,
     name: language ? language.trim() : ''
