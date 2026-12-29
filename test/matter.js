@@ -6,6 +6,13 @@ var utils = require('../lib/utils');
 var matter = require('..');
 
 describe('gray-matter', function() {
+  it('should accept a frozen single-element delimiters array', function() {
+    var delimiters = Object.freeze(['+++']);
+    var file = matter('+++\nname: test\n+++\nbody', { delimiters: delimiters });
+    assert.strictEqual(file.data.name, 'test');
+    assert.strictEqual(file.content, 'body');
+  });
+
   it('should extract YAML front matter', function() {
     var actual = matter('---\nabc: xyz\n---');
     assert(actual.hasOwnProperty('data'));
